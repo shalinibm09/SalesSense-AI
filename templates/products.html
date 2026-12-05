@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% set active_page = 'products' %}
+{% block title %}Products – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Products{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Product Catalogue</h2>
+  <p>All products with category, brand, pricing and sales performance — Jan 2025 to Nov 2026</p>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px">
+  <div class="kpi-card" style="--kpi-color:#8b5cf6">
+    <div class="kpi-header"><span class="kpi-label">Total Products</span><div class="kpi-icon">📦</div></div>
+    <div class="kpi-value loading" id="kpi-p-total">—</div><div class="kpi-sub">Catalogue items</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Total Revenue</span><div class="kpi-icon">💰</div></div>
+    <div class="kpi-value loading" id="kpi-p-rev">—</div><div class="kpi-sub">From sold products</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#06b6d4">
+    <div class="kpi-header"><span class="kpi-label">Units Sold</span><div class="kpi-icon">📊</div></div>
+    <div class="kpi-value loading" id="kpi-p-units">—</div><div class="kpi-sub">Excluding returns</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header"><span class="kpi-label">Categories</span><div class="kpi-icon">🏷️</div></div>
+    <div class="kpi-value loading" id="kpi-p-cats">—</div><div class="kpi-sub">Product categories</div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Category Performance</div><div class="chart-subtitle">Revenue by product category</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-cat"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-cat" style="display:none"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Top 10 Best-Selling Products</div><div class="chart-subtitle">By units sold</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-top10"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-top10" style="display:none"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <div class="table-toolbar">
+    <span class="toolbar-title">All Products</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="prod-search" placeholder="Search product name or brand…" oninput="filterProducts()">
+      </div>
+      <select class="filter-select" id="prod-cat-filter" onchange="filterProducts()">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Product</th><th>Category</th><th>Brand</th><th>List Price</th><th>Units Sold</th><th>Revenue</th></tr>
+      </thead>
+      <tbody id="prod-tbody">
+        <tr><td colspan="7" style="text-align:center;padding:30px"><div class="chart-loading"><div class="spinner"></div>Loading…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer"><span id="prod-count">Loading…</span></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+let allProducts = [];
+const fmtINR = v => v >= 1e5 ? '₹' + (v/1e5).toFixed(1)+'L' : '₹' + v.toLocaleString('en-IN',{minimumFractionDigits:2});
+
+async function loadProducts() {
+  const res = await fetch('/api/products');
+  allProducts = await res.json();
+
+  const total = allProducts.length;
+  const rev   = allProducts.reduce((s,p) => s+p.revenue, 0);
+  const units = allProducts.reduce((s,p) => s+p.units_sold, 0);
+  const cats  = new Set(allProducts.map(p => p.category)).size;
+
+  const setKpi = (id,v) => { const el=document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  setKpi('kpi-p-total', total.toLocaleString('en-IN'));
+  setKpi('kpi-p-rev',   fmtINR(rev));
+  setKpi('kpi-p-units', units.toLocaleString('en-IN'));
+  setKpi('kpi-p-cats',  cats.toLocaleString('en-IN'));
+
+  // Category filter
+  const catSet = [...new Set(allProducts.map(p => p.category))].sort();
+  const sel = document.getElementById('prod-cat-filter');
+  catSet.forEach(c => { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+
+  // Category chart
+  const catMap = {};
+  allProducts.forEach(p => { catMap[p.category] = (catMap[p.category]||0) + p.revenue; });
+  const catLabels = Object.keys(catMap);
+  const catData   = Object.values(catMap).map(v=>parseFloat(v.toFixed(2)));
+  document.getElementById('load-cat').style.display = 'none';
+  document.getElementById('chart-cat').style.display = 'block';
+  new Chart(document.getElementById('chart-cat'), {
+    type: 'bar',
+    data: { labels: catLabels, datasets: [{ label: 'Revenue (₹)', data: catData,
+      backgroundColor: ['#3b82f6','#6366f1','#8b5cf6','#ec4899','#f97316','#22c55e','#06b6d4','#f59e0b'],
+      borderRadius: 6 }] },
+    options: { responsive: true, plugins: { legend: { display: false } },
+      scales: { y: { ticks: { callback: v => fmtINR(v), font:{size:11} }, grid:{color:'#f1f5f9'} },
+                x: { grid:{display:false}, ticks:{font:{size:11}} } } }
+  });
+
+  // Top 10 chart
+  const top10 = [...allProducts].sort((a,b) => b.units_sold - a.units_sold).slice(0, 10);
+  document.getElementById('load-top10').style.display = 'none';
+  document.getElementById('chart-top10').style.display = 'block';
+  new Chart(document.getElementById('chart-top10'), {
+    type: 'bar',
+    data: { labels: top10.map(p => p.product_name.slice(0,25)),
+      datasets: [{ label: 'Units', data: top10.map(p => p.units_sold),
+        backgroundColor: '#6366f1', borderRadius: 6 }] },
+    options: { indexAxis:'y', responsive: true, plugins: { legend: { display: false } },
+      scales: { x: { grid:{color:'#f1f5f9'}, ticks:{font:{size:11}} },
+                y: { grid:{display:false}, ticks:{font:{size:11}} } } }
+  });
+
+  renderProducts(allProducts);
+}
+
+function filterProducts() {
+  const q   = document.getElementById('prod-search').value.toLowerCase();
+  const cat = document.getElementById('prod-cat-filter').value;
+  renderProducts(allProducts.filter(p =>
+    (!q   || p.product_name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)) &&
+    (!cat || p.category === cat)
+  ));
+}
+
+function renderProducts(list) {
+  document.getElementById('prod-count').textContent = `Showing ${list.length} of ${allProducts.length} products`;
+  document.getElementById('prod-tbody').innerHTML = list.map((p,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${p.product_name}</strong></td>
+      <td><span class="badge badge-purple">${p.category}</span></td>
+      <td>${p.brand}</td>
+      <td>₹${p.regular_price.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+      <td>${p.units_sold.toLocaleString('en-IN')}</td>
+      <td>${fmtINR(p.revenue)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8">No products found</td></tr>';
+}
+
+loadProducts();
+</script>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% set active_page = 'insights' %}
+{% block title %}AI Insights – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – AI Insights{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>AI Business Insights</h2>
+  <p>Auto-generated intelligence from 23 months of data — January 2025 to November 2026</p>
+</div>
+
+<div class="pred-info" style="margin-bottom:20px">
+  🧠 These insights are generated in real time from the SalesSense AI dataset (Jan 2025 – Nov 2026, 5,000 orders).
+  Refresh the page to get the latest data-driven observations.
+</div>
+
+<!-- Insights Grid -->
+<div class="insights-grid" id="insights-grid">
+  <div class="insight-card">
+    <div class="insight-icon">⏳</div>
+    <div class="insight-body">
+      <div class="insight-title">Generating insights…</div>
+      <div class="insight-text">Analysing your data, please wait.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional charts -->
+<div class="page-header" style="margin-top:8px">
+  <h2>Deep Analytics</h2>
+  <p>Category and regional breakdown with delivery performance</p>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Category Revenue Performance</div><div class="chart-subtitle">Total revenue per product category</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-ins-cat"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-ins-cat" style="display:none"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Delivery Status Distribution</div><div class="chart-subtitle">Current delivery tracking</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-ins-del"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-ins-del" style="display:none"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="charts-grid" style="margin-top:20px">
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Monthly Orders Trend</div><div class="chart-subtitle">Order count per month</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-ins-ord"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-ins-ord" style="display:none; max-height:260px"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Top 10 Revenue Cities</div><div class="chart-subtitle">Revenue by customer city</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-ins-city"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-ins-city" style="display:none"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const PALETTE = ['#3b82f6','#6366f1','#8b5cf6','#ec4899','#f97316','#22c55e','#06b6d4','#f59e0b','#ef4444','#14b8a6'];
+const fmtINR  = v => v>=1e5?'₹'+(v/1e5).toFixed(1)+'L':'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:2});
+
+async function loadInsights() {
+  const res = await fetch('/api/insights');
+  const insights = await res.json();
+  const grid = document.getElementById('insights-grid');
+  if (!insights.length) {
+    grid.innerHTML = '<p style="color:#94a3b8">No insights available.</p>';
+    return;
+  }
+  grid.innerHTML = insights.map(ins => `
+    <div class="insight-card">
+      <div class="insight-icon">${ins.icon}</div>
+      <div class="insight-body">
+        <div class="insight-title">${ins.title}</div>
+        <div class="insight-text">${ins.text}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function mkChart(apiUrl, loadId, canvasId, type, colorFn, labelFmt) {
+  const d = await (await fetch(apiUrl)).json();
+  if (!d || !d.labels.length) { document.getElementById(loadId).innerHTML='<div>📭</div><span>No data</span>'; return; }
+  document.getElementById(loadId).style.display='none';
+  document.getElementById(canvasId).style.display='block';
+  const colors = typeof colorFn === 'function' ? d.labels.map(colorFn) : colorFn;
+  new Chart(document.getElementById(canvasId), {
+    type,
+    data: { labels: d.labels, datasets:[{ label:'Value', data:d.data,
+      backgroundColor: Array.isArray(colors)?colors:PALETTE,
+      borderColor: Array.isArray(colors)?colors:PALETTE,
+      borderWidth: type==='line'?2:0, borderRadius:6, fill:type==='line', tension:0.4 }] },
+    options: { responsive:true, plugins:{ legend:{ display:type==='doughnut'||type==='pie', position:'bottom', labels:{font:{size:11}} } },
+      scales: type!=='doughnut'&&type!=='pie' ? {
+        y:{ grid:{color:'#f1f5f9'}, ticks:{ callback: v=>labelFmt?labelFmt(v):v, font:{size:11} } },
+        x:{ grid:{display:false}, ticks:{font:{size:10}, maxRotation:30} }
+      } : undefined
+    }
+  });
+}
+
+loadInsights();
+mkChart('/api/charts/category_performance','load-ins-cat','chart-ins-cat','bar',PALETTE, fmtINR);
+mkChart('/api/charts/delivery_status','load-ins-del','chart-ins-del','doughnut',PALETTE, null);
+mkChart('/api/charts/monthly_orders','load-ins-ord','chart-ins-ord','line','#3b82f6', null);
+mkChart('/api/charts/revenue_by_region','load-ins-city','chart-ins-city','bar','#6366f1', fmtINR);
+</script>
+{% endblock %}

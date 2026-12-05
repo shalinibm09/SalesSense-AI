@@ -1,0 +1,101 @@
+product_id,product_name,category,brand,regular_price
+1,Plus Smartphone 1,Electronics,Vertex,11922.02
+2,Smart Laptop 2,Electronics,Nova,61611.52
+3,Plus Headphones 3,Electronics,Nova,14918.66
+4,Pro Smartwatch 4,Electronics,HomeNest,5246.44
+5,Premium Tablet 5,Electronics,Aster,50164.14
+6,Premium Smartphone 6,Electronics,Nova,43109.92
+7,Plus Laptop 7,Electronics,Nova,38921.71
+8,Premium Headphones 8,Electronics,Nova,11959.78
+9,Pro Smartwatch 9,Electronics,UrbanLeaf,46946.6
+10,Plus Tablet 10,Electronics,UrbanLeaf,23838.39
+11,Smart Smartphone 11,Electronics,Nova,39786.05
+12,Classic Laptop 12,Electronics,UrbanLeaf,34827.22
+13,Plus Headphones 13,Electronics,Vertex,58782.34
+14,Premium Smartwatch 14,Electronics,UrbanLeaf,44170.37
+15,Classic Tablet 15,Electronics,UrbanLeaf,30143.78
+16,Smart Smartphone 16,Electronics,Nova,32813.21
+17,Premium Laptop 17,Electronics,Nova,53143.71
+18,Pro Headphones 18,Electronics,UrbanLeaf,56776.87
+19,Premium Smartwatch 19,Electronics,Aster,56849.07
+20,Premium Tablet 20,Electronics,Aster,46313.21
+21,Plus Shoes 1,Fashion,Vertex,2672.81
+22,Premium T-shirt 2,Fashion,Nova,4126.48
+23,Pro Jeans 3,Fashion,Nova,7504.76
+24,Classic Handbag 4,Fashion,Aster,7377.82
+25,Smart Jacket 5,Fashion,HomeNest,3821.84
+26,Smart Shoes 6,Fashion,Aster,3459.56
+27,Pro T-shirt 7,Fashion,Vertex,3467.98
+28,Classic Jeans 8,Fashion,Nova,8387.81
+29,Classic Handbag 9,Fashion,UrbanLeaf,1367.76
+30,Plus Jacket 10,Fashion,UrbanLeaf,6310.24
+31,Pro Shoes 11,Fashion,Aster,4120.12
+32,Plus T-shirt 12,Fashion,Nova,318.18
+33,Premium Jeans 13,Fashion,HomeNest,5006.92
+34,Classic Handbag 14,Fashion,Nova,3895.8
+35,Pro Jacket 15,Fashion,Nova,2815.19
+36,Premium Shoes 16,Fashion,UrbanLeaf,3865.46
+37,Smart T-shirt 17,Fashion,HomeNest,705.84
+38,Premium Jeans 18,Fashion,HomeNest,4894.08
+39,Plus Handbag 19,Fashion,Vertex,2291.15
+40,Premium Jacket 20,Fashion,Vertex,3948.76
+41,Smart Mixer 1,Home,Nova,2278.99
+42,Pro Vacuum Cleaner 2,Home,HomeNest,6029.69
+43,Pro Bedsheet 3,Home,HomeNest,8775.69
+44,Premium Cookware 4,Home,HomeNest,4965.13
+45,Smart Lamp 5,Home,Aster,329.96
+46,Classic Mixer 6,Home,Vertex,5775.69
+47,Classic Vacuum Cleaner 7,Home,Aster,6763.75
+48,Pro Bedsheet 8,Home,HomeNest,3201.5
+49,Classic Cookware 9,Home,Nova,6656.4
+50,Premium Lamp 10,Home,Vertex,542.37
+51,Plus Mixer 11,Home,UrbanLeaf,7349.55
+52,Smart Vacuum Cleaner 12,Home,Nova,8830.25
+53,Pro Bedsheet 13,Home,UrbanLeaf,7331.75
+54,Plus Cookware 14,Home,Aster,477.31
+55,Pro Lamp 15,Home,Vertex,7151.32
+56,Premium Mixer 16,Home,UrbanLeaf,8410.33
+57,Premium Vacuum Cleaner 17,Home,UrbanLeaf,8903.74
+58,Plus Bedsheet 18,Home,Vertex,2391.83
+59,Pro Cookware 19,Home,Vertex,3309.22
+60,Classic Lamp 20,Home,UrbanLeaf,2567.97
+61,Smart Skincare Kit 1,Beauty,UrbanLeaf,8021.96
+62,Plus Perfume 2,Beauty,UrbanLeaf,3150.47
+63,Classic Hair Dryer 3,Beauty,HomeNest,6274.81
+64,Pro Makeup Set 4,Beauty,UrbanLeaf,2510.48
+65,Premium Trimmer 5,Beauty,Nova,848.5
+66,Classic Skincare Kit 6,Beauty,Aster,4977.45
+67,Classic Perfume 7,Beauty,Vertex,858.61
+68,Smart Hair Dryer 8,Beauty,Nova,4096.35
+69,Classic Makeup Set 9,Beauty,UrbanLeaf,6254.42
+70,Classic Trimmer 10,Beauty,HomeNest,524.84
+71,Classic Skincare Kit 11,Beauty,Aster,8983.63
+72,Smart Perfume 12,Beauty,Vertex,814.11
+73,Plus Hair Dryer 13,Beauty,Aster,4690.81
+74,Premium Makeup Set 14,Beauty,UrbanLeaf,1413.6
+75,Pro Trimmer 15,Beauty,Nova,457.97
+76,Classic Skincare Kit 16,Beauty,Vertex,7039.86
+77,Premium Perfume 17,Beauty,Aster,3538.26
+78,Smart Hair Dryer 18,Beauty,Vertex,5505.09
+79,Pro Makeup Set 19,Beauty,HomeNest,3442.32
+80,Classic Trimmer 20,Beauty,UrbanLeaf,1368.6
+81,Classic Programming Book 1,Books,Nova,2932.31
+82,Pro Novel 2,Books,Nova,8650.6
+83,Smart Exam Guide 3,Books,HomeNest,4566.54
+84,Classic Cookbook 4,Books,UrbanLeaf,1192.18
+85,Premium Biography 5,Books,Vertex,2048.95
+86,Smart Programming Book 6,Books,Nova,6291.73
+87,Pro Novel 7,Books,UrbanLeaf,1235.34
+88,Smart Exam Guide 8,Books,Aster,1678.01
+89,Classic Cookbook 9,Books,Vertex,7323.04
+90,Premium Biography 10,Books,HomeNest,6429.43
+91,Classic Programming Book 11,Books,Nova,2719.71
+92,Plus Novel 12,Books,Vertex,6449.51
+93,Pro Exam Guide 13,Books,Nova,4652.49
+94,Plus Cookbook 14,Books,UrbanLeaf,7159.78
+95,Premium Biography 15,Books,HomeNest,382.61
+96,Premium Programming Book 16,Books,Nova,3414.86
+97,Pro Novel 17,Books,Aster,5565.74
+98,Smart Exam Guide 18,Books,HomeNest,2887.22
+99,Smart Cookbook 19,Books,HomeNest,3785.54
+100,Classic Biography 20,Books,Aster,802.69

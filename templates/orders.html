@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% set active_page = 'orders' %}
+{% block title %}Orders – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Orders{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Order Management</h2>
+  <p>All customer orders — January 2025 to November 2026 (23 months)</p>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px">
+  <div class="kpi-card" style="--kpi-color:#6366f1">
+    <div class="kpi-header"><span class="kpi-label">Total Orders</span><div class="kpi-icon">🛒</div></div>
+    <div class="kpi-value loading" id="kpi-o-total">—</div><div class="kpi-sub">All order records</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Delivered</span><div class="kpi-icon">✅</div></div>
+    <div class="kpi-value loading" id="kpi-o-delivered">—</div><div class="kpi-sub">Successfully delivered</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header"><span class="kpi-label">Cancelled</span><div class="kpi-icon">❌</div></div>
+    <div class="kpi-value loading" id="kpi-o-cancelled">—</div><div class="kpi-sub">Cancelled orders</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header"><span class="kpi-label">Returned</span><div class="kpi-icon">↩️</div></div>
+    <div class="kpi-value loading" id="kpi-o-returned">—</div><div class="kpi-sub">Returned orders</div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <div class="table-toolbar">
+    <span class="toolbar-title">All Orders</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="ord-search" placeholder="Search by order ID or customer…" oninput="filterOrders()">
+      </div>
+      <select class="filter-select" id="ord-status-filter" onchange="filterOrders()">
+        <option value="">All Statuses</option>
+      </select>
+      <select class="filter-select" id="ord-period-filter" onchange="filterOrders()">
+        <option value="">All Periods</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Order ID</th><th>Customer ID</th><th>Order Date &amp; Time</th><th>Sale Period</th><th>Status</th><th>Order Value</th></tr>
+      </thead>
+      <tbody id="ord-tbody">
+        <tr><td colspan="7" style="text-align:center;padding:30px"><div class="chart-loading"><div class="spinner"></div>Loading…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer"><span id="ord-count">Loading…</span></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let allOrders = [];
+
+const statusBadge = s => {
+  const m = {Delivered:'badge-success', Cancelled:'badge-danger', Returned:'badge-warning',
+              Processing:'badge-info', Shipped:'badge-purple'};
+  return `<span class="badge ${m[s]||'badge-gray'}">${s}</span>`;
+};
+
+async function loadOrders() {
+  const res = await fetch('/api/orders');
+  allOrders  = await res.json();
+
+  const total     = allOrders.length;
+  const delivered = allOrders.filter(o => o.order_status === 'Delivered').length;
+  const cancelled = allOrders.filter(o => o.order_status === 'Cancelled').length;
+  const returned  = allOrders.filter(o => o.order_status === 'Returned').length;
+
+  const setKpi = (id,v) => { const el=document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  setKpi('kpi-o-total',    total.toLocaleString('en-IN'));
+  setKpi('kpi-o-delivered', delivered.toLocaleString('en-IN'));
+  setKpi('kpi-o-cancelled', cancelled.toLocaleString('en-IN'));
+  setKpi('kpi-o-returned',  returned.toLocaleString('en-IN'));
+
+  const statuses = [...new Set(allOrders.map(o => o.order_status))].sort();
+  const periods  = [...new Set(allOrders.map(o => o.sale_period))].sort();
+  const addOpts = (selId, arr) => {
+    const sel = document.getElementById(selId);
+    arr.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v.replace(/_/g,' '); sel.appendChild(o); });
+  };
+  addOpts('ord-status-filter', statuses);
+  addOpts('ord-period-filter', periods);
+
+  renderOrders(allOrders);
+}
+
+function filterOrders() {
+  const q  = document.getElementById('ord-search').value.toLowerCase();
+  const st = document.getElementById('ord-status-filter').value;
+  const sp = document.getElementById('ord-period-filter').value;
+  renderOrders(allOrders.filter(o =>
+    (!q  || String(o.order_id).includes(q) || String(o.customer_id).includes(q)) &&
+    (!st || o.order_status === st) &&
+    (!sp || o.sale_period === sp)
+  ));
+}
+
+function renderOrders(list) {
+  document.getElementById('ord-count').textContent = `Showing ${list.length} of ${allOrders.length} orders`;
+  document.getElementById('ord-tbody').innerHTML = list.map((o,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>#${o.order_id}</strong></td>
+      <td>CID-${o.customer_id}</td>
+      <td>${o.order_datetime}</td>
+      <td><span class="badge badge-info">${o.sale_period.replace(/_/g,' ')}</span></td>
+      <td>${statusBadge(o.order_status)}</td>
+      <td>₹${o.order_value.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8">No orders found</td></tr>';
+}
+
+loadOrders();
+</script>
+{% endblock %}

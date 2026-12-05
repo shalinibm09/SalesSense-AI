@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% set active_page = 'customers' %}
+{% block title %}Customers – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Customers{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Customer Management</h2>
+  <p>All buyers — January 2025 to November 2026 (23 months, 1,688 unique customers)</p>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px">
+  <div class="kpi-card" style="--kpi-color:#3b82f6">
+    <div class="kpi-header"><span class="kpi-label">Total Customers</span><div class="kpi-icon">👥</div></div>
+    <div class="kpi-value loading" id="kpi-c-total">—</div>
+    <div class="kpi-sub">Registered accounts</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Repeat Buyers</span><div class="kpi-icon">🔄</div></div>
+    <div class="kpi-value loading" id="kpi-c-repeat">—</div>
+    <div class="kpi-sub">Placed &gt; 1 order</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#6366f1">
+    <div class="kpi-header"><span class="kpi-label">Cities Covered</span><div class="kpi-icon">🌆</div></div>
+    <div class="kpi-value loading" id="kpi-c-cities">—</div>
+    <div class="kpi-sub">Unique cities</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ec4899">
+    <div class="kpi-header"><span class="kpi-label">Avg Spend / Customer</span><div class="kpi-icon">💸</div></div>
+    <div class="kpi-value loading" id="kpi-c-avg">—</div>
+    <div class="kpi-sub">Lifetime value</div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <div class="table-toolbar">
+    <span class="toolbar-title">All Customers</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="cust-search" placeholder="Search by city or age group…" oninput="filterCustomers()">
+      </div>
+      <select class="filter-select" id="cust-age-filter" onchange="filterCustomers()">
+        <option value="">All Age Groups</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Customer ID</th><th>Age Group</th><th>City</th>
+          <th>Signup Date</th><th>Orders</th><th>Total Spent</th>
+        </tr>
+      </thead>
+      <tbody id="cust-tbody">
+        <tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8">
+          <div class="chart-loading"><div class="spinner"></div>Loading customers…</div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span id="cust-count">Loading…</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let allCustomers = [];
+
+async function loadCustomers() {
+  const res = await fetch('/api/customers');
+  allCustomers = await res.json();
+  
+  // KPIs
+  const total   = allCustomers.length;
+  const repeat  = allCustomers.filter(c => c.total_orders > 1).length;
+  const cities  = new Set(allCustomers.map(c => c.city)).size;
+  const avgSpend = total ? (allCustomers.reduce((s,c) => s + c.total_spent, 0) / total) : 0;
+
+  const setKpi = (id, v) => { const el = document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  setKpi('kpi-c-total',  total.toLocaleString('en-IN'));
+  setKpi('kpi-c-repeat', repeat.toLocaleString('en-IN'));
+  setKpi('kpi-c-cities', cities.toLocaleString('en-IN'));
+  setKpi('kpi-c-avg', '₹' + avgSpend.toFixed(0));
+
+  // Age filter options
+  const ages = [...new Set(allCustomers.map(c => c.age_group))].sort();
+  const sel  = document.getElementById('cust-age-filter');
+  ages.forEach(a => { const o = document.createElement('option'); o.value=a; o.textContent=a; sel.appendChild(o); });
+
+  renderCustomers(allCustomers);
+}
+
+function filterCustomers() {
+  const q   = document.getElementById('cust-search').value.toLowerCase();
+  const age = document.getElementById('cust-age-filter').value;
+  const filtered = allCustomers.filter(c =>
+    (!q  || c.city.toLowerCase().includes(q) || c.age_group.toLowerCase().includes(q)) &&
+    (!age || c.age_group === age)
+  );
+  renderCustomers(filtered);
+}
+
+function renderCustomers(list) {
+  const tbody = document.getElementById('cust-tbody');
+  document.getElementById('cust-count').textContent = `Showing ${list.length} of ${allCustomers.length} customers`;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8">No customers match your filter</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map((c, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>CID-${c.customer_id}</strong></td>
+      <td><span class="badge badge-info">${c.age_group}</span></td>
+      <td>${c.city}</td>
+      <td>${c.signup_date}</td>
+      <td>${c.total_orders}</td>
+      <td>₹${c.total_spent.toLocaleString('en-IN', {minimumFractionDigits:2})}</td>
+    </tr>
+  `).join('');
+}
+
+loadCustomers();
+</script>
+{% endblock %}

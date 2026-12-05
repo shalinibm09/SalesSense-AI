@@ -1,0 +1,406 @@
+complaint_id,order_id,customer_id,complaint_type,description,severity,complaint_date,resolution_status
+1,4,208,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-30,In Progress
+2,13,408,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-11-04,Resolved
+3,23,66,Refund delay,Refund was not processed within the expected time.,High,2025-10-24,Open
+4,33,290,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-30,Resolved
+5,34,499,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-10-19,Resolved
+6,40,356,Wrong item,Received a product different from the ordered item.,High,2025-10-30,Open
+7,44,44,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-27,Open
+8,54,496,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-11-13,In Progress
+9,55,452,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-23,Resolved
+10,64,77,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-10-27,Open
+11,69,81,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-06,Resolved
+12,73,165,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-11,Resolved
+13,79,253,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-05,Resolved
+14,84,462,Wrong item,Received a product different from the ordered item.,High,2025-11-17,In Progress
+15,87,173,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-05,Resolved
+16,103,152,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-28,In Progress
+17,104,191,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-09,Resolved
+18,105,313,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-12,Resolved
+19,109,287,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-24,Open
+20,110,235,Refund delay,Refund was not processed within the expected time.,High,2025-10-28,Resolved
+21,116,39,App/checkout issue,Checkout page was slow or returned an error.,High,2025-10-21,Resolved
+22,117,339,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-08,In Progress
+23,118,386,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-28,Resolved
+24,119,23,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-03,Resolved
+25,122,243,Wrong item,Received a product different from the ordered item.,High,2025-10-28,Open
+26,125,87,Wrong item,Received a product different from the ordered item.,Medium,2025-10-12,Resolved
+27,135,405,Refund delay,Refund was not processed within the expected time.,Low,2025-11-12,Resolved
+28,136,412,Wrong item,Received a product different from the ordered item.,Medium,2025-11-03,In Progress
+29,151,203,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-28,In Progress
+30,156,138,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-07,Resolved
+31,157,5,Refund delay,Refund was not processed within the expected time.,Low,2025-11-01,In Progress
+32,163,199,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-29,Open
+33,169,416,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-10-30,Open
+34,170,172,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-08,Resolved
+35,178,353,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-14,Open
+36,179,314,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-20,Open
+37,212,244,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-19,Resolved
+38,217,200,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-01,Resolved
+39,222,33,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-27,Resolved
+40,230,214,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-13,Open
+41,237,234,Wrong item,Received a product different from the ordered item.,Low,2025-10-30,In Progress
+42,243,364,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-25,In Progress
+43,246,94,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-22,In Progress
+44,248,156,Refund delay,Refund was not processed within the expected time.,Medium,2025-10-11,Open
+45,251,244,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-09,In Progress
+46,252,286,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-22,In Progress
+47,253,203,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-14,In Progress
+48,254,393,Refund delay,Refund was not processed within the expected time.,Low,2025-11-23,Resolved
+49,259,236,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-28,Resolved
+50,261,491,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-23,In Progress
+51,269,212,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-05,Resolved
+52,271,473,Wrong item,Received a product different from the ordered item.,Low,2025-11-22,In Progress
+53,273,406,Wrong item,Received a product different from the ordered item.,Low,2025-10-24,Open
+54,278,109,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-26,In Progress
+55,283,152,Refund delay,Refund was not processed within the expected time.,Low,2025-11-17,In Progress
+56,284,371,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-15,Resolved
+57,287,441,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-16,Resolved
+58,296,44,App/checkout issue,Checkout page was slow or returned an error.,High,2025-10-21,In Progress
+59,299,190,Refund delay,Refund was not processed within the expected time.,High,2025-11-13,Resolved
+60,300,472,Wrong item,Received a product different from the ordered item.,Low,2025-10-21,In Progress
+61,306,27,Wrong item,Received a product different from the ordered item.,Low,2025-10-26,Resolved
+62,313,186,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-14,In Progress
+63,317,122,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-10-18,Resolved
+64,325,273,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-11-11,Resolved
+65,329,280,Wrong item,Received a product different from the ordered item.,Low,2025-11-28,In Progress
+66,334,189,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-22,In Progress
+67,339,249,Refund delay,Refund was not processed within the expected time.,Low,2025-11-18,In Progress
+68,354,214,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-24,In Progress
+69,355,468,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-28,Resolved
+70,369,344,Wrong item,Received a product different from the ordered item.,High,2025-11-28,In Progress
+71,371,416,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-13,Open
+72,373,181,Wrong item,Received a product different from the ordered item.,Low,2025-11-25,In Progress
+73,376,401,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-25,Resolved
+74,378,182,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-10,Resolved
+75,386,79,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-21,Open
+76,392,32,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-25,Resolved
+77,393,451,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-13,In Progress
+78,395,6,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-07,In Progress
+79,397,497,Wrong item,Received a product different from the ordered item.,Low,2025-11-04,Open
+80,398,419,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-04,Open
+81,404,472,Refund delay,Refund was not processed within the expected time.,Low,2025-10-23,Resolved
+82,406,72,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-19,Resolved
+83,415,161,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-05,In Progress
+84,419,85,Refund delay,Refund was not processed within the expected time.,High,2025-10-24,In Progress
+85,420,422,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-07,Open
+86,431,248,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-20,Open
+87,434,491,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-13,In Progress
+88,442,469,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-19,Open
+89,443,339,Wrong item,Received a product different from the ordered item.,High,2025-11-18,Open
+90,445,208,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-13,In Progress
+91,446,437,Refund delay,Refund was not processed within the expected time.,Low,2025-11-03,In Progress
+92,453,51,Wrong item,Received a product different from the ordered item.,High,2025-11-02,Resolved
+93,454,270,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-10,Resolved
+94,457,80,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-05,In Progress
+95,460,318,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-16,In Progress
+96,462,35,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-10-19,In Progress
+97,467,257,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-03,Resolved
+98,468,32,Product unavailable,Item showed as available but became unavailable at checkout.,Low,2025-11-04,In Progress
+99,480,167,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-24,Open
+100,485,365,Refund delay,Refund was not processed within the expected time.,Low,2025-11-13,Open
+101,486,316,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-21,Resolved
+102,492,126,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-27,Open
+103,496,138,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-10,In Progress
+104,501,366,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-25,Open
+105,503,440,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-10-21,Open
+106,504,139,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-12,In Progress
+107,507,304,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-11-25,In Progress
+108,511,357,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-28,Resolved
+109,524,394,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-31,Open
+110,525,491,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-12,Open
+111,527,197,Wrong item,Received a product different from the ordered item.,Medium,2025-10-19,In Progress
+112,528,92,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-03,In Progress
+113,536,352,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-11-29,Open
+114,541,31,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-31,In Progress
+115,547,156,Wrong item,Received a product different from the ordered item.,High,2025-10-20,In Progress
+116,551,340,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-26,In Progress
+117,554,38,Refund delay,Refund was not processed within the expected time.,High,2025-11-04,In Progress
+118,560,396,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-09,Open
+119,569,144,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-20,Resolved
+120,570,282,Refund delay,Refund was not processed within the expected time.,Low,2025-10-31,Resolved
+121,572,78,Refund delay,Refund was not processed within the expected time.,High,2025-11-14,Open
+122,577,254,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-25,Resolved
+123,582,204,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-27,Resolved
+124,583,166,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-02,In Progress
+125,586,28,Refund delay,Refund was not processed within the expected time.,High,2025-11-12,Resolved
+126,597,92,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-12,In Progress
+127,602,79,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-29,Resolved
+128,604,198,Wrong item,Received a product different from the ordered item.,Low,2025-11-03,In Progress
+129,610,158,Wrong item,Received a product different from the ordered item.,Medium,2025-10-18,Resolved
+130,612,291,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-03,In Progress
+131,616,5,Refund delay,Refund was not processed within the expected time.,Low,2025-10-12,Open
+132,618,304,Wrong item,Received a product different from the ordered item.,High,2025-10-17,Resolved
+133,621,246,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-08,Open
+134,629,391,Wrong item,Received a product different from the ordered item.,Medium,2025-11-07,Resolved
+135,633,432,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-01,Open
+136,635,132,Wrong item,Received a product different from the ordered item.,High,2025-11-04,Resolved
+137,636,454,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-21,In Progress
+138,638,189,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-30,Resolved
+139,639,140,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-06,Open
+140,650,258,Wrong item,Received a product different from the ordered item.,Medium,2025-10-22,Resolved
+141,651,128,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-19,Resolved
+142,661,89,Wrong item,Received a product different from the ordered item.,Medium,2025-10-18,In Progress
+143,669,467,Refund delay,Refund was not processed within the expected time.,Low,2025-10-30,Open
+144,672,11,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-13,Resolved
+145,676,452,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-31,In Progress
+146,688,84,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-11-11,Resolved
+147,689,368,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-15,Open
+148,692,171,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-30,Resolved
+149,696,200,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-20,Open
+150,699,318,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-10-18,Open
+151,705,457,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-17,Open
+152,711,34,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-22,Open
+153,715,9,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-20,Open
+154,719,390,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-31,In Progress
+155,723,23,Refund delay,Refund was not processed within the expected time.,Low,2025-11-16,Resolved
+156,729,376,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-30,Resolved
+157,735,490,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-15,Resolved
+158,744,85,Product unavailable,Item showed as available but became unavailable at checkout.,Low,2025-11-12,In Progress
+159,753,177,App/checkout issue,Checkout page was slow or returned an error.,High,2025-10-19,In Progress
+160,757,475,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-26,Resolved
+161,767,434,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-10-29,Resolved
+162,768,176,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-22,In Progress
+163,786,473,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-14,Resolved
+164,790,110,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-22,In Progress
+165,794,494,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-24,In Progress
+166,804,490,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-22,Open
+167,811,65,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-19,Resolved
+168,814,34,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-13,Open
+169,820,99,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-20,Resolved
+170,822,54,Wrong item,Received a product different from the ordered item.,Medium,2025-10-22,Resolved
+171,834,331,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-21,Open
+172,839,241,Wrong item,Received a product different from the ordered item.,Low,2025-10-20,Open
+173,844,452,Wrong item,Received a product different from the ordered item.,Low,2025-10-31,In Progress
+174,848,162,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-31,Open
+175,853,202,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-06,Resolved
+176,858,497,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-07,Open
+177,862,253,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-24,Open
+178,873,352,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-16,Resolved
+179,877,471,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-01,Resolved
+180,883,127,Wrong item,Received a product different from the ordered item.,High,2025-10-21,In Progress
+181,885,334,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-15,In Progress
+182,893,73,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-25,Open
+183,898,374,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-24,Open
+184,900,107,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-20,In Progress
+185,903,113,Refund delay,Refund was not processed within the expected time.,Low,2025-11-14,Open
+186,906,133,Refund delay,Refund was not processed within the expected time.,High,2025-10-30,Resolved
+187,908,99,Wrong item,Received a product different from the ordered item.,High,2025-10-28,Open
+188,916,89,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-10-28,Resolved
+189,918,374,Refund delay,Refund was not processed within the expected time.,High,2025-10-18,In Progress
+190,922,57,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-20,In Progress
+191,928,22,Wrong item,Received a product different from the ordered item.,Low,2025-11-08,Open
+192,932,75,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-10-23,In Progress
+193,933,305,Refund delay,Refund was not processed within the expected time.,Low,2025-11-18,Open
+194,942,305,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-15,Resolved
+195,944,202,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-10-18,In Progress
+196,948,83,Wrong item,Received a product different from the ordered item.,Low,2025-11-11,In Progress
+197,949,420,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-05,Resolved
+198,950,151,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-11-15,Open
+199,952,325,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-11-13,Open
+200,954,392,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-05,Open
+201,956,424,Wrong item,Received a product different from the ordered item.,Low,2025-11-19,In Progress
+202,957,97,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-06,Resolved
+203,958,27,Refund delay,Refund was not processed within the expected time.,High,2025-11-27,In Progress
+204,963,470,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-11-23,Resolved
+205,967,321,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-10,Resolved
+206,968,249,App/checkout issue,Checkout page was slow or returned an error.,High,2025-10-28,In Progress
+207,971,89,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-11,Resolved
+208,975,140,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-16,Resolved
+209,977,331,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-02,Open
+210,991,126,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-11,Resolved
+211,992,143,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-05,Open
+212,995,91,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-27,Open
+213,997,372,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-22,Open
+214,1005,143,Refund delay,Refund was not processed within the expected time.,High,2025-10-21,Open
+215,1007,302,Wrong item,Received a product different from the ordered item.,High,2025-11-15,Resolved
+216,1021,70,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-18,In Progress
+217,1028,226,Wrong item,Received a product different from the ordered item.,High,2025-10-29,Open
+218,1035,202,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-08,In Progress
+219,1037,141,Wrong item,Received a product different from the ordered item.,Low,2025-11-19,Resolved
+220,1042,474,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-10-30,Open
+221,1045,10,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-30,Open
+222,1062,217,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-07,In Progress
+223,1065,443,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-15,In Progress
+224,1074,342,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-30,In Progress
+225,1076,63,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-25,Open
+226,1077,149,Wrong item,Received a product different from the ordered item.,High,2025-11-05,Open
+227,1078,427,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-27,Resolved
+228,1080,52,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-13,Resolved
+229,1081,7,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-22,Resolved
+230,1100,162,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-11,Open
+231,1103,222,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-11-15,Open
+232,1108,372,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-18,Resolved
+233,1109,346,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-30,In Progress
+234,1111,363,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-31,Open
+235,1113,380,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-28,Open
+236,1115,383,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-15,Resolved
+237,1120,143,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-22,In Progress
+238,1127,151,Wrong item,Received a product different from the ordered item.,High,2025-10-19,Open
+239,1135,226,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-16,In Progress
+240,1146,457,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-06,In Progress
+241,1154,448,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-09,Open
+242,1155,106,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-21,Open
+243,1157,348,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-06,In Progress
+244,1160,190,Wrong item,Received a product different from the ordered item.,High,2025-11-01,In Progress
+245,1165,325,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-24,Resolved
+246,1166,41,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-21,Open
+247,1170,207,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-14,In Progress
+248,1176,315,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-31,Open
+249,1177,95,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-11,Open
+250,1179,4,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-11,Resolved
+251,1180,140,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-10-17,Open
+252,1193,3,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-07,In Progress
+253,1197,35,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-24,In Progress
+254,1198,349,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-15,Resolved
+255,1200,38,Refund delay,Refund was not processed within the expected time.,Low,2025-11-02,In Progress
+256,1201,292,Product unavailable,Item showed as available but became unavailable at checkout.,Low,2025-10-19,Open
+257,1202,250,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-25,Resolved
+258,1212,26,App/checkout issue,Checkout page was slow or returned an error.,High,2025-10-22,Open
+259,1213,405,Wrong item,Received a product different from the ordered item.,Medium,2025-11-27,In Progress
+260,1217,416,Refund delay,Refund was not processed within the expected time.,Low,2025-10-23,In Progress
+261,1225,497,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-17,Resolved
+262,1230,263,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-10-15,In Progress
+263,1233,491,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-10-31,Resolved
+264,1234,292,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-29,In Progress
+265,1247,108,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-09,Open
+266,1249,21,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-23,In Progress
+267,1256,401,Wrong item,Received a product different from the ordered item.,Low,2025-11-06,Resolved
+268,1264,111,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-14,Open
+269,1267,155,Refund delay,Refund was not processed within the expected time.,Medium,2025-10-31,In Progress
+270,1268,58,Wrong item,Received a product different from the ordered item.,Low,2025-11-17,Open
+271,1275,29,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-28,Resolved
+272,1277,208,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-12,In Progress
+273,1279,326,Refund delay,Refund was not processed within the expected time.,High,2025-10-26,Open
+274,1283,164,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-03,Resolved
+275,1285,312,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-19,Resolved
+276,1286,488,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-27,In Progress
+277,1295,323,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-12,Resolved
+278,1297,213,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-25,Open
+279,1315,470,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-21,Resolved
+280,1318,481,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-25,Open
+281,1320,133,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-29,Resolved
+282,1328,393,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-01,Open
+283,1331,124,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-06,Resolved
+284,1334,345,Wrong item,Received a product different from the ordered item.,Low,2025-11-17,In Progress
+285,1339,393,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-07,In Progress
+286,1349,415,Wrong item,Received a product different from the ordered item.,Low,2025-11-21,Open
+287,1350,43,Refund delay,Refund was not processed within the expected time.,Medium,2025-10-20,In Progress
+288,1361,476,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-14,Resolved
+289,1369,209,Wrong item,Received a product different from the ordered item.,Low,2025-10-21,Resolved
+290,1373,4,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-08,Open
+291,1378,247,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-18,In Progress
+292,1381,332,Wrong item,Received a product different from the ordered item.,Low,2025-10-29,In Progress
+293,1383,280,Delivery delay,Order arrived later than the promised delivery date.,High,2025-10-30,In Progress
+294,1386,182,Refund delay,Refund was not processed within the expected time.,High,2025-11-13,Resolved
+295,1389,428,Refund delay,Refund was not processed within the expected time.,Low,2025-11-24,In Progress
+296,1393,90,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-15,Open
+297,1394,79,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-02,Open
+298,1402,46,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-19,Open
+299,1406,336,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-14,Open
+300,1407,83,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-09,Resolved
+301,1408,260,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-16,Open
+302,1410,493,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-22,Open
+303,1412,221,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-21,In Progress
+304,1414,428,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-25,Resolved
+305,1415,64,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-17,In Progress
+306,1416,438,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-23,Resolved
+307,1418,242,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-11-26,Open
+308,1431,43,Refund delay,Refund was not processed within the expected time.,High,2025-11-07,Open
+309,1434,98,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-14,Resolved
+310,1437,256,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-11,Open
+311,1438,137,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-12,Resolved
+312,1442,455,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-09,Resolved
+313,1443,224,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-20,Resolved
+314,1444,66,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-10,Resolved
+315,1445,170,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-27,In Progress
+316,1447,61,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-01,In Progress
+317,1449,82,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-07,Resolved
+318,1452,54,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-23,Resolved
+319,1456,436,Wrong item,Received a product different from the ordered item.,Medium,2025-11-24,Resolved
+320,1464,187,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-10,In Progress
+321,1466,9,Refund delay,Refund was not processed within the expected time.,Medium,2025-10-31,Open
+322,1468,430,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-16,Open
+323,1469,335,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-18,Resolved
+324,1471,454,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-04,In Progress
+325,1476,116,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-06,Open
+326,1477,27,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-25,In Progress
+327,1478,236,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-21,In Progress
+328,1485,131,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-19,In Progress
+329,1496,225,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-22,In Progress
+330,1497,393,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-12,In Progress
+331,1501,482,Refund delay,Refund was not processed within the expected time.,Low,2025-11-02,Resolved
+332,1506,427,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-11-04,In Progress
+333,1512,365,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-20,Resolved
+334,1515,40,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-05,In Progress
+335,1519,125,Refund delay,Refund was not processed within the expected time.,High,2025-11-14,Open
+336,1520,471,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-29,In Progress
+337,1521,211,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-31,In Progress
+338,1524,466,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-10-30,Resolved
+339,1527,483,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-22,Resolved
+340,1542,301,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-02,Resolved
+341,1544,382,Product unavailable,Item showed as available but became unavailable at checkout.,Low,2025-11-12,In Progress
+342,1553,79,Wrong item,Received a product different from the ordered item.,Medium,2025-10-21,Resolved
+343,1560,258,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-22,In Progress
+344,1561,422,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-10-29,In Progress
+345,1566,273,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-08,Resolved
+346,1581,142,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-26,Resolved
+347,1583,186,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-12,Open
+348,1587,199,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-18,Open
+349,1589,359,Wrong item,Received a product different from the ordered item.,Low,2025-11-08,Resolved
+350,1590,252,Product unavailable,Item showed as available but became unavailable at checkout.,High,2025-10-29,In Progress
+351,1596,387,Price discrepancy,Displayed offer price differed from final checkout price.,Medium,2025-10-23,In Progress
+352,1600,237,Product unavailable,Item showed as available but became unavailable at checkout.,Medium,2025-11-30,Resolved
+353,1607,195,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-02,Open
+354,1614,470,Product unavailable,Item showed as available but became unavailable at checkout.,Low,2025-11-19,Resolved
+355,1617,456,Refund delay,Refund was not processed within the expected time.,Medium,2025-10-14,In Progress
+356,1619,85,Wrong item,Received a product different from the ordered item.,Medium,2025-10-25,Open
+357,1630,218,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-14,In Progress
+358,1632,216,Refund delay,Refund was not processed within the expected time.,High,2025-10-22,Resolved
+359,1634,51,Refund delay,Refund was not processed within the expected time.,Medium,2025-11-09,In Progress
+360,1641,198,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-16,In Progress
+361,1649,167,App/checkout issue,Checkout page was slow or returned an error.,High,2025-11-10,In Progress
+362,1662,177,Delivery delay,Order arrived later than the promised delivery date.,High,2025-12-01,Resolved
+363,1666,103,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-20,Resolved
+364,1672,500,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-19,In Progress
+365,1677,408,Wrong item,Received a product different from the ordered item.,Medium,2025-10-30,In Progress
+366,1681,318,Price discrepancy,Displayed offer price differed from final checkout price.,Low,2025-11-14,Resolved
+367,1682,455,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-23,Open
+368,1686,500,Refund delay,Refund was not processed within the expected time.,High,2025-10-20,Resolved
+369,1690,143,Refund delay,Refund was not processed within the expected time.,Low,2025-10-21,Open
+370,1692,73,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-02,Resolved
+371,1696,135,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-10,Open
+372,1697,341,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-15,Resolved
+373,1698,156,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-19,Resolved
+374,1699,392,Delivery delay,Order arrived later than the promised delivery date.,High,2025-11-18,Resolved
+375,1702,55,App/checkout issue,Checkout page was slow or returned an error.,Medium,2025-11-10,Open
+376,1709,263,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-16,Open
+377,1710,394,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-04,In Progress
+378,1711,350,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-12,Resolved
+379,1714,450,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-04,Resolved
+380,1716,93,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-11-04,Resolved
+381,1718,335,Price discrepancy,Displayed offer price differed from final checkout price.,High,2025-11-06,Open
+382,1719,381,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-05,Resolved
+383,1726,198,Wrong item,Received a product different from the ordered item.,Low,2025-11-16,Resolved
+384,1728,265,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-08,Resolved
+385,1730,101,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-10,In Progress
+386,1731,280,Wrong item,Received a product different from the ordered item.,Medium,2025-11-08,Open
+387,1737,463,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-18,Open
+388,1740,316,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-11-26,Open
+389,1742,224,Refund delay,Refund was not processed within the expected time.,High,2025-11-14,In Progress
+390,1745,206,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-11-06,Resolved
+391,1747,74,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-10,In Progress
+392,1755,424,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-10-31,In Progress
+393,1756,121,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-10-20,In Progress
+394,1757,127,Wrong item,Received a product different from the ordered item.,Low,2025-10-31,In Progress
+395,1759,93,Wrong item,Received a product different from the ordered item.,Low,2025-11-07,Open
+396,1765,146,Delivery delay,Order arrived later than the promised delivery date.,Medium,2025-11-09,Resolved
+397,1769,430,Payment failure,Payment was debited but order confirmation was delayed.,Medium,2025-10-24,Open
+398,1773,381,App/checkout issue,Checkout page was slow or returned an error.,Low,2025-11-06,In Progress
+399,1777,63,Refund delay,Refund was not processed within the expected time.,Low,2025-11-06,Open
+400,1779,63,Payment failure,Payment was debited but order confirmation was delayed.,Low,2025-11-24,Resolved
+401,1781,223,Wrong item,Received a product different from the ordered item.,High,2025-11-26,Open
+402,1782,280,Refund delay,Refund was not processed within the expected time.,High,2025-10-25,Open
+403,1786,176,Payment failure,Payment was debited but order confirmation was delayed.,High,2025-10-14,Open
+404,1791,267,Wrong item,Received a product different from the ordered item.,High,2025-10-17,Open
+405,1795,217,Delivery delay,Order arrived later than the promised delivery date.,Low,2025-10-30,Resolved

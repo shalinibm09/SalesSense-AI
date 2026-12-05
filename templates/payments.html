@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% set active_page = 'payments' %}
+{% block title %}Payments – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Payments{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Payment Records</h2>
+  <p>All transactions — January 2025 to November 2026 (23 months, 5,000 records)</p>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px">
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Total Revenue</span><div class="kpi-icon">💰</div></div>
+    <div class="kpi-value loading" id="kpi-pay-rev">—</div><div class="kpi-sub">Successful payments</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#3b82f6">
+    <div class="kpi-header"><span class="kpi-label">Successful</span><div class="kpi-icon">✅</div></div>
+    <div class="kpi-value loading" id="kpi-pay-ok">—</div><div class="kpi-sub">Completed txns</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header"><span class="kpi-label">Failed</span><div class="kpi-icon">❌</div></div>
+    <div class="kpi-value loading" id="kpi-pay-fail">—</div><div class="kpi-sub">Declined txns</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header"><span class="kpi-label">Avg Transaction</span><div class="kpi-icon">📊</div></div>
+    <div class="kpi-value loading" id="kpi-pay-avg">—</div><div class="kpi-sub">Per successful payment</div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <div class="table-toolbar">
+    <span class="toolbar-title">All Payments</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="pay-search" placeholder="Search by payment ID or order…" oninput="filterPayments()">
+      </div>
+      <select class="filter-select" id="pay-method-filter" onchange="filterPayments()">
+        <option value="">All Methods</option>
+      </select>
+      <select class="filter-select" id="pay-status-filter" onchange="filterPayments()">
+        <option value="">All Statuses</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Payment ID</th><th>Order ID</th><th>Method</th><th>Status</th><th>Amount</th><th>Date &amp; Time</th></tr>
+      </thead>
+      <tbody id="pay-tbody">
+        <tr><td colspan="7" style="text-align:center;padding:30px"><div class="chart-loading"><div class="spinner"></div>Loading…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer"><span id="pay-count">Loading…</span></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let allPayments = [];
+const fmtINR = v => '₹' + v.toLocaleString('en-IN',{minimumFractionDigits:2});
+
+async function loadPayments() {
+  const res = await fetch('/api/payments');
+  allPayments = await res.json();
+
+  const success = allPayments.filter(p => p.payment_status==='Success');
+  const rev     = success.reduce((s,p) => s+p.amount, 0);
+  const avg     = success.length ? rev/success.length : 0;
+
+  const setKpi = (id,v) => { const el=document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  setKpi('kpi-pay-rev',  fmtINR(rev));
+  setKpi('kpi-pay-ok',   success.length.toLocaleString('en-IN'));
+  setKpi('kpi-pay-fail', allPayments.filter(p=>p.payment_status==='Failed').length.toLocaleString('en-IN'));
+  setKpi('kpi-pay-avg',  fmtINR(avg));
+
+  const methods  = [...new Set(allPayments.map(p => p.payment_method))].sort();
+  const statuses = [...new Set(allPayments.map(p => p.payment_status))].sort();
+  const addOpts = (selId, arr) => {
+    const sel = document.getElementById(selId);
+    arr.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); });
+  };
+  addOpts('pay-method-filter', methods);
+  addOpts('pay-status-filter', statuses);
+
+  renderPayments(allPayments);
+}
+
+function filterPayments() {
+  const q  = document.getElementById('pay-search').value.toLowerCase();
+  const mt = document.getElementById('pay-method-filter').value;
+  const st = document.getElementById('pay-status-filter').value;
+  renderPayments(allPayments.filter(p =>
+    (!q  || String(p.payment_id).includes(q) || String(p.order_id).includes(q)) &&
+    (!mt || p.payment_method === mt) &&
+    (!st || p.payment_status === st)
+  ));
+}
+
+function renderPayments(list) {
+  document.getElementById('pay-count').textContent = `Showing ${list.length} of ${allPayments.length} payments`;
+  const statusBadge = s => s==='Success' ? 'badge-success' : s==='Failed' ? 'badge-danger' : 'badge-warning';
+  document.getElementById('pay-tbody').innerHTML = list.map((p,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>PAY-${p.payment_id}</strong></td>
+      <td>#${p.order_id}</td>
+      <td>${p.payment_method}</td>
+      <td><span class="badge ${statusBadge(p.payment_status)}">${p.payment_status}</span></td>
+      <td>${fmtINR(p.amount)}</td>
+      <td>${p.payment_datetime}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8">No payments found</td></tr>';
+}
+
+loadPayments();
+</script>
+{% endblock %}

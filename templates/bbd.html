@@ -1,0 +1,688 @@
+{% extends "base.html" %}
+{% set active_page = 'bbd' %}
+{% block title %}Big Billion Days – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Big Billion Days Analysis{% endblock %}
+
+{% block head %}
+<style>
+/* ── BBD-specific overrides ───────────────────────────────────── */
+.bbd-chart-body {
+  position: relative;
+  padding: 16px 20px;
+  height: 300px;         /* fixed height so Chart.js always has space */
+}
+.bbd-chart-body.tall { height: 340px; }
+.bbd-chart-body.short { height: 260px; }
+
+/* Overlay spinner sits on top of the canvas */
+.bbd-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  z-index: 10;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+  border-radius: 0 0 12px 12px;
+  transition: opacity .2s;
+}
+.bbd-overlay.hidden { display: none; }
+.bbd-overlay .spinner {
+  width: 28px; height: 28px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Big Billion Days Sales Analysis</h2>
+  <p>Oct 2026 – Nov 2026 &nbsp;|&nbsp; 470 orders &nbsp;|&nbsp; 9 categories &nbsp;|&nbsp; Latest 2 months</p>
+</div>
+
+<!-- ── Banner ─────────────────────────────────────────────────── -->
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:12px;padding:18px 24px;margin-bottom:20px;color:#fff;display:flex;align-items:center;gap:16px">
+  <div style="font-size:36px">🛍️</div>
+  <div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:3px">Big Billion Days — India's Biggest Sale Event</div>
+    <div style="font-size:12px;opacity:.75">Analysis covers Oct 2026 – Nov 2026 (latest 2 months) &bull; Includes BBD 2026 (simulated) and Regular Period orders</div>
+  </div>
+</div>
+
+<!-- ── KPI Cards ──────────────────────────────────────────────── -->
+<div class="kpi-grid" id="bbd-kpi-grid">
+  <div class="kpi-card" style="--kpi-color:#6366f1">
+    <div class="kpi-header"><span class="kpi-label">Total Orders</span><div class="kpi-icon">🛒</div></div>
+    <div class="kpi-value loading" id="bkpi-orders">—</div>
+    <div class="kpi-sub">Oct–Nov 2026 (2 months)</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Total Revenue</span><div class="kpi-icon">💰</div></div>
+    <div class="kpi-value loading" id="bkpi-revenue">—</div>
+    <div class="kpi-sub">Recognized revenue</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#3b82f6">
+    <div class="kpi-header"><span class="kpi-label">Delivered Orders</span><div class="kpi-icon">✅</div></div>
+    <div class="kpi-value loading" id="bkpi-delivered">—</div>
+    <div class="kpi-sub">Successfully delivered</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header"><span class="kpi-label">Cancelled Orders</span><div class="kpi-icon">❌</div></div>
+    <div class="kpi-value loading" id="bkpi-cancelled">—</div>
+    <div class="kpi-sub">Cancelled transactions</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header"><span class="kpi-label">Avg Discount</span><div class="kpi-icon">🏷️</div></div>
+    <div class="kpi-value loading" id="bkpi-discount">—</div>
+    <div class="kpi-sub">Across all orders</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ec4899">
+    <div class="kpi-header"><span class="kpi-label">Avg Order Value</span><div class="kpi-icon">📈</div></div>
+    <div class="kpi-value loading" id="bkpi-aov">—</div>
+    <div class="kpi-sub">Excl. cancelled/returned</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#06b6d4">
+    <div class="kpi-header"><span class="kpi-label">Units Sold</span><div class="kpi-icon">📦</div></div>
+    <div class="kpi-value loading" id="bkpi-units">—</div>
+    <div class="kpi-sub">Total items dispatched</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#8b5cf6">
+    <div class="kpi-header"><span class="kpi-label">Unique Customers</span><div class="kpi-icon">👥</div></div>
+    <div class="kpi-value loading" id="bkpi-customers">—</div>
+    <div class="kpi-sub">Distinct buyer IDs</div>
+  </div>
+</div>
+
+<!-- ── Row 1: Monthly Revenue (full width line) ───────────────── -->
+<div class="chart-card" style="margin-bottom:20px">
+<div class="chart-header">
+  <div>
+    <div class="chart-title">Monthly Revenue &amp; Orders — Oct 2026 to Nov 2026</div>
+    <div class="chart-subtitle">Recognized revenue and order count per month (latest 2 months)</div>
+  </div>
+    <div style="display:flex;gap:8px">
+      <button class="filter-select" id="btn-rev" onclick="toggleMonthly('rev')" style="cursor:pointer;background:#3b82f6;color:#fff;border:none">Revenue</button>
+      <button class="filter-select" id="btn-ord" onclick="toggleMonthly('ord')" style="cursor:pointer">Orders</button>
+    </div>
+  </div>
+  <div class="bbd-chart-body tall">
+    <div class="bbd-overlay" id="ov-monthly"><div class="spinner"></div>Loading…</div>
+    <canvas id="chart-monthly"></canvas>
+  </div>
+</div>
+
+<!-- ── Row 2: Year Comparison (full width grouped bar) ───────────── -->
+<div class="chart-card" style="margin-bottom:20px">
+  <div class="chart-header">
+    <div>
+      <div class="chart-title">Oct 2026 vs Nov 2026 Revenue Comparison</div>
+      <div class="chart-subtitle">Month-over-month revenue comparison within the 2-month period</div>
+    </div>
+  </div>
+  <div class="bbd-chart-body tall">
+    <div class="bbd-overlay" id="ov-year-cmp"><div class="spinner"></div>Loading…</div>
+    <canvas id="chart-year-cmp"></canvas>
+  </div>
+</div>
+
+<!-- ── Row 3: Top 10 Products + Category Revenue ─────────────────── -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Top 10 Best-Selling Products</div>
+        <div class="chart-subtitle">By recognized revenue (excl. cancelled/returned)</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-top-prod"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-top-prod"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Category-Wise Sales Revenue</div>
+        <div class="chart-subtitle">All 9 product categories compared</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-cat-rev"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-cat-rev"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── Row 4: Order Status + Payment Methods ──────────────────────── -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Order Status Distribution</div>
+        <div class="chart-subtitle">Delivered / Processing / Cancelled etc.</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-status"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-status"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Payment Method Analysis</div>
+        <div class="chart-subtitle">Revenue share by payment method</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-payment"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-payment"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── Row 5: Discount by Category + Top Cities ───────────────────── -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Average Discount by Category</div>
+        <div class="chart-subtitle">Avg % discount offered across all categories</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-disc"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-disc"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Top 10 Cities by Revenue</div>
+        <div class="chart-subtitle">City-level revenue analysis</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-cities"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-cities"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── Row 6: Sale Period + Brand Performance ─────────────────────── -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Sale Period Revenue Breakdown</div>
+        <div class="chart-subtitle">BBD 2026 vs Regular Period (Oct–Nov 2026)</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-period"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-period"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Top 10 Brands by Revenue</div>
+        <div class="chart-subtitle">Brand performance across the dataset</div>
+      </div>
+    </div>
+    <div class="bbd-chart-body">
+      <div class="bbd-overlay" id="ov-brand"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-brand"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── AI Insights ─────────────────────────────────────────────── -->
+<div class="page-header" style="margin-top:4px">
+  <h2>AI Business Insights</h2>
+  <p>Auto-generated observations from the Big Billion Days dataset (Oct–Nov 2026)</p>
+</div>
+<div class="insights-grid" id="bbd-insights-grid">
+  <div class="insight-card">
+    <div class="insight-icon">⏳</div>
+    <div class="insight-body">
+      <div class="insight-title">Generating insights…</div>
+      <div class="insight-text">Analysing BBD data, please wait.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Category Table ──────────────────────────────────────────── -->
+<div class="table-card" style="margin-top:20px">
+  <div class="table-toolbar">
+    <span class="toolbar-title">Category Summary Table</span>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Category</th><th>Orders</th><th>Units Sold</th><th>Revenue</th></tr></thead>
+      <tbody id="cat-tbody">
+        <tr><td colspan="5" style="text-align:center;padding:24px">
+          <div class="chart-loading"><div class="spinner"></div>Loading…</div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+'use strict';
+
+/* ── Palette & helpers ───────────────────────────────────────── */
+const BBD_PALETTE = [
+  '#3b82f6','#6366f1','#8b5cf6','#ec4899','#f97316',
+  '#22c55e','#06b6d4','#f59e0b','#ef4444','#14b8a6',
+];
+
+const fmtINR = v => {
+  if (v >= 1e7)  return '\u20b9' + (v / 1e7).toFixed(2) + ' Cr';
+  if (v >= 1e5)  return '\u20b9' + (v / 1e5).toFixed(1) + ' L';
+  if (v >= 1000) return '\u20b9' + (v / 1000).toFixed(1) + 'K';
+  return '\u20b9' + v.toFixed(2);
+};
+
+/** Hide the overlay spinner and reveal the chart canvas */
+function showChart(overlayId) {
+  const ov = document.getElementById(overlayId);
+  if (ov) ov.classList.add('hidden');
+}
+
+/** Show error state in overlay */
+function showError(overlayId, msg) {
+  const ov = document.getElementById(overlayId);
+  if (ov) ov.innerHTML = '<span style="color:#ef4444">&#9888; ' + msg + '</span>';
+}
+
+function setKpi(id, v) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent = v; el.classList.remove('loading'); }
+}
+
+/** Safe fetch → parsed JSON, or null on error */
+async function apiFetch(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) {
+    console.error('apiFetch', url, e);
+    return null;
+  }
+}
+
+/* Common Chart.js options shared by all charts */
+const BASE_OPTS = {
+  responsive: true,
+  maintainAspectRatio: false,   /* ← critical: use the CSS container height */
+};
+
+/* ── KPIs ─────────────────────────────────────────────────────── */
+async function loadBBDKpis() {
+  const d = await apiFetch('/api/bbd/kpis');
+  if (!d) return;
+  setKpi('bkpi-orders',    d.total_orders.toLocaleString('en-IN'));
+  setKpi('bkpi-revenue',   fmtINR(d.total_revenue));
+  setKpi('bkpi-delivered', d.total_delivered.toLocaleString('en-IN'));
+  setKpi('bkpi-cancelled', d.cancelled_orders.toLocaleString('en-IN'));
+  setKpi('bkpi-discount',  d.avg_discount.toFixed(1) + '%');
+  setKpi('bkpi-aov',       fmtINR(d.avg_order_value));
+  setKpi('bkpi-units',     d.total_units_sold.toLocaleString('en-IN'));
+  setKpi('bkpi-customers', d.unique_customers.toLocaleString('en-IN'));
+}
+
+/* ── Monthly Revenue / Orders (toggle) ───────────────────────── */
+let _monthlyData = null;
+let _monthlyMode = 'rev';
+let _monthlyChart = null;
+
+async function loadMonthly() {
+  const rows = await apiFetch('/api/bbd/monthly_revenue');
+  if (!rows) { showError('ov-monthly', 'Failed to load'); return; }
+  _monthlyData = rows;
+  renderMonthly();
+}
+
+function toggleMonthly(mode) {
+  _monthlyMode = mode;
+  const bRev = document.getElementById('btn-rev');
+  const bOrd = document.getElementById('btn-ord');
+  bRev.style.background = mode === 'rev' ? '#3b82f6' : '';
+  bRev.style.color      = mode === 'rev' ? '#fff'    : '';
+  bOrd.style.background = mode === 'ord' ? '#6366f1' : '';
+  bOrd.style.color      = mode === 'ord' ? '#fff'    : '';
+  if (_monthlyChart) { _monthlyChart.destroy(); _monthlyChart = null; }
+  renderMonthly();
+}
+
+function renderMonthly() {
+  if (!_monthlyData) return;
+  showChart('ov-monthly');
+  const isRev  = (_monthlyMode === 'rev');
+  const labels = _monthlyData.map(r => r.label);
+  const data   = _monthlyData.map(r => isRev ? r.revenue : r.orders);
+  _monthlyChart = new Chart(document.getElementById('chart-monthly'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: isRev ? 'Revenue (\u20b9)' : 'Orders',
+        data,
+        backgroundColor: isRev ? 'rgba(59,130,246,0.85)' : 'rgba(99,102,241,0.85)',
+        borderColor:     isRev ? '#2563eb'               : '#4f46e5',
+        borderWidth: 1,
+        borderRadius: 6,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => isRev ? fmtINR(v) : v.toLocaleString('en-IN'), font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0 } }
+      }
+    }
+  });
+}
+
+/* ── Oct vs Nov 2026 Comparison ─────────────────────────────────── */
+async function loadYearComparison() {
+  const d = await apiFetch('/api/bbd/year_comparison');
+  if (!d) { showError('ov-year-cmp', 'Failed to load'); return; }
+
+  /* Only 2026 data is returned for the 2-month window */
+  const all26 = d['2026'] || [];
+  const labels  = all26.map(r => r.month + ' 2026');
+  const revenue = all26.map(r => r.revenue);
+  const orders  = all26.map(r => r.orders);
+
+  showChart('ov-year-cmp');
+  new Chart(document.getElementById('chart-year-cmp'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Revenue (₹)', data: revenue, backgroundColor: 'rgba(59,130,246,0.85)', borderRadius: 6, yAxisID: 'y' },
+        { label: 'Orders',      data: orders,  backgroundColor: 'rgba(249,115,22,0.75)', borderRadius: 6, yAxisID: 'y2' },
+      ]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { position: 'top', labels: { font: { size: 12 }, padding: 14 } } },
+      scales: {
+        y:  { position: 'left',  grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } }, title: { display: true, text: 'Revenue (₹)', font: { size: 11 } } },
+        y2: { position: 'right', grid: { display: false },   ticks: { font: { size: 11 } }, title: { display: true, text: 'Orders', font: { size: 11 } } },
+        x:  { grid: { display: false }, ticks: { font: { size: 12 } } }
+      }
+    }
+  });
+}
+
+/* ── Top 10 Products ─────────────────────────────────────────── */
+async function loadTopProducts() {
+  const d = await apiFetch('/api/bbd/top_products');
+  if (!d) { showError('ov-top-prod', 'Failed to load'); return; }
+  showChart('ov-top-prod');
+  new Chart(document.getElementById('chart-top-prod'), {
+    type: 'bar',
+    data: {
+      labels: d.labels,
+      datasets: [{ label: 'Revenue (\u20b9)', data: d.revenue,
+        backgroundColor: BBD_PALETTE.slice(0, d.labels.length), borderRadius: 5 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+/* ── Category Revenue ────────────────────────────────────────── */
+async function loadCategoryRev() {
+  const rows = await apiFetch('/api/bbd/category_sales');
+  if (!rows) { showError('ov-cat-rev', 'Failed to load'); return; }
+  showChart('ov-cat-rev');
+  new Chart(document.getElementById('chart-cat-rev'), {
+    type: 'bar',
+    data: {
+      labels: rows.map(r => r.category),
+      datasets: [{ label: 'Revenue (\u20b9)', data: rows.map(r => r.revenue),
+        backgroundColor: BBD_PALETTE, borderRadius: 5 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  /* Fill category table */
+  document.getElementById('cat-tbody').innerHTML = rows.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><span class="badge badge-purple">${r.category}</span></td>
+      <td>${r.orders.toLocaleString('en-IN')}</td>
+      <td>${r.units.toLocaleString('en-IN')}</td>
+      <td><strong>${fmtINR(r.revenue)}</strong></td>
+    </tr>
+  `).join('');
+}
+
+/* ── Order Status ────────────────────────────────────────────── */
+async function loadOrderStatus() {
+  const d = await apiFetch('/api/bbd/order_status');
+  if (!d || !d.labels.length) { showError('ov-status', 'No data'); return; }
+  showChart('ov-status');
+  const colorMap = {
+    Delivered:  '#22c55e',
+    Shipped:    '#3b82f6',
+    Cancelled:  '#ef4444',
+    Processing: '#06b6d4',
+    Returned:   '#f59e0b',
+  };
+  const colors = d.labels.map(l => colorMap[l] || '#8b5cf6');
+  new Chart(document.getElementById('chart-status'), {
+    type: 'doughnut',
+    data: {
+      labels: d.labels,
+      datasets: [{ data: d.data, backgroundColor: colors, borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      cutout: '62%',
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 14, boxWidth: 14 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString('en-IN')} orders` } }
+      }
+    }
+  });
+}
+
+/* ── Payment Methods ─────────────────────────────────────────── */
+async function loadPaymentMethods() {
+  const d = await apiFetch('/api/bbd/payment_methods');
+  if (!d || !d.labels.length) { showError('ov-payment', 'No data'); return; }
+  showChart('ov-payment');
+  new Chart(document.getElementById('chart-payment'), {
+    type: 'doughnut',
+    data: {
+      labels: d.labels,
+      datasets: [{ data: d.revenue, backgroundColor: BBD_PALETTE, borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      cutout: '55%',
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 10, boxWidth: 12 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtINR(ctx.raw)}` } }
+      }
+    }
+  });
+}
+
+/* ── Discount by Category ────────────────────────────────────── */
+async function loadDiscount() {
+  const rows = await apiFetch('/api/bbd/discount_analysis');
+  if (!rows) { showError('ov-disc', 'Failed to load'); return; }
+  showChart('ov-disc');
+  new Chart(document.getElementById('chart-disc'), {
+    type: 'bar',
+    data: {
+      labels: rows.map(r => r.category),
+      datasets: [
+        { label: 'Avg Discount %', data: rows.map(r => r.avg_discount), backgroundColor: '#6366f1', borderRadius: 5 },
+        { label: 'Max Discount %', data: rows.map(r => r.max_discount), backgroundColor: 'rgba(99,102,241,0.25)', borderRadius: 5 },
+      ]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { position: 'top', labels: { font: { size: 11 }, padding: 12 } } },
+      scales: {
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%', font: { size: 11 } }, max: 100 },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+/* ── Top Cities ──────────────────────────────────────────────── */
+async function loadCities() {
+  const d = await apiFetch('/api/bbd/top_cities');
+  if (!d) { showError('ov-cities', 'Failed to load'); return; }
+  showChart('ov-cities');
+  new Chart(document.getElementById('chart-cities'), {
+    type: 'bar',
+    data: {
+      labels: d.labels,
+      datasets: [{ label: 'Revenue (\u20b9)', data: d.revenue,
+        backgroundColor: '#3b82f6', hoverBackgroundColor: '#6366f1', borderRadius: 5 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 35 } }
+      }
+    }
+  });
+}
+
+/* ── Sale Period ─────────────────────────────────────────────── */
+async function loadSalePeriod() {
+  const d = await apiFetch('/api/bbd/sale_period');
+  if (!d) { showError('ov-period', 'Failed to load'); return; }
+  showChart('ov-period');
+  const shortLabels = d.labels.map(l =>
+    l.includes('Big Billion Days 2025') ? 'BBD 2025' :
+    l.includes('Big Billion Days 2026') ? 'BBD 2026' : 'Regular'
+  );
+  new Chart(document.getElementById('chart-period'), {
+    type: 'bar',
+    data: {
+      labels: shortLabels,
+      datasets: [{ label: 'Revenue (\u20b9)', data: d.revenue,
+        backgroundColor: ['#f59e0b', '#f97316', '#6366f1'], borderRadius: 6 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 12 } } }
+      }
+    }
+  });
+}
+
+/* ── Brand Performance ───────────────────────────────────────── */
+async function loadBrands() {
+  const d = await apiFetch('/api/bbd/brand_performance');
+  if (!d) { showError('ov-brand', 'Failed to load'); return; }
+  showChart('ov-brand');
+  new Chart(document.getElementById('chart-brand'), {
+    type: 'bar',
+    data: {
+      labels: d.labels,
+      datasets: [{ label: 'Revenue (\u20b9)', data: d.revenue,
+        backgroundColor: BBD_PALETTE.slice(0, d.labels.length), borderRadius: 5 }]
+    },
+    options: {
+      ...BASE_OPTS,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtINR(v), font: { size: 11 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+/* ── AI Insights ─────────────────────────────────────────────── */
+async function loadBBDInsights() {
+  const rows = await apiFetch('/api/bbd/insights');
+  const grid = document.getElementById('bbd-insights-grid');
+  if (!rows || !rows.length) {
+    grid.innerHTML = '<p style="color:#94a3b8;padding:16px">No insights available.</p>';
+    return;
+  }
+  grid.innerHTML = rows.map(ins => `
+    <div class="insight-card">
+      <div class="insight-icon">${ins.icon}</div>
+      <div class="insight-body">
+        <div class="insight-title">${ins.title}</div>
+        <div class="insight-text">${ins.text}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── Init: stagger chart loads so each gets a fresh paint cycle ── */
+document.addEventListener('DOMContentLoaded', () => {
+  /* KPIs and insights fetch immediately */
+  loadBBDKpis();
+  loadBBDInsights();
+
+  /* Charts load in small batches (50ms apart) so the browser paints
+     each container at full size before Chart.js measures it.         */
+  const loaders = [
+    loadMonthly,
+    loadYearComparison,
+    loadTopProducts,
+    loadCategoryRev,
+    loadOrderStatus,     /* ← was stuck; now loads after a paint */
+    loadPaymentMethods,
+    loadDiscount,
+    loadCities,
+    loadSalePeriod,
+    loadBrands,
+  ];
+  loaders.forEach((fn, i) => setTimeout(fn, i * 60));
+});
+</script>
+{% endblock %}

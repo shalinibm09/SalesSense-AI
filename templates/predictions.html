@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% set active_page = 'predictions' %}
+{% block title %}Sales Predictions – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Predictions{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Sales Predictions</h2>
+  <p>ML revenue forecasting using 23-month historical data (Jan 2025 – Nov 2026)</p>
+</div>
+
+<div class="pred-info">
+  🤖 <strong>Model:</strong> Linear Regression trained on daily revenue history.
+  Forecasts the next 7 days based on observed trends.
+  Predictions improve as more data accumulates.
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px" id="pred-kpi-row">
+  <div class="kpi-card" style="--kpi-color:#3b82f6">
+    <div class="kpi-header"><span class="kpi-label">Historical Days</span><div class="kpi-icon">📅</div></div>
+    <div class="kpi-value loading" id="kpi-pred-days">—</div><div class="kpi-sub">Days of data used</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Avg Daily Revenue</span><div class="kpi-icon">💰</div></div>
+    <div class="kpi-value loading" id="kpi-pred-avg">—</div><div class="kpi-sub">Historical average</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#8b5cf6">
+    <div class="kpi-header"><span class="kpi-label">Predicted 7-Day Rev</span><div class="kpi-icon">🔮</div></div>
+    <div class="kpi-value loading" id="kpi-pred-7d">—</div><div class="kpi-sub">Forecast sum</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#06b6d4">
+    <div class="kpi-header"><span class="kpi-label">Peak Forecast Day</span><div class="kpi-icon">📈</div></div>
+    <div class="kpi-value loading" id="kpi-pred-peak">—</div><div class="kpi-sub">Highest predicted day</div>
+  </div>
+</div>
+
+<!-- Actual vs Predicted Chart -->
+<div class="chart-card" style="margin-bottom:20px">
+  <div class="chart-header">
+    <div>
+      <div class="chart-title">Actual vs Predicted Daily Revenue</div>
+      <div class="chart-subtitle">Blue = historical actual · Purple = 7-day forecast</div>
+    </div>
+  </div>
+  <div class="chart-body">
+    <div class="chart-loading" id="load-pred-main"><div class="spinner"></div>Generating forecast…</div>
+    <canvas id="chart-pred-main" style="display:none; max-height:320px"></canvas>
+  </div>
+</div>
+
+<!-- Forecast Table -->
+<div class="table-card">
+  <div class="table-toolbar"><span class="toolbar-title">7-Day Revenue Forecast</span></div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead><tr><th>Day</th><th>Date</th><th>Predicted Revenue</th><th>Trend</th></tr></thead>
+      <tbody id="pred-tbody">
+        <tr><td colspan="4" style="text-align:center;padding:30px"><div class="chart-loading"><div class="spinner"></div>Loading…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const fmtINR = v => v >= 1e5 ? '₹'+(v/1e5).toFixed(1)+'L' : '₹'+v.toLocaleString('en-IN',{minimumFractionDigits:2});
+
+async function loadPredictions() {
+  const res = await fetch('/api/predictions/sales');
+  if (!res.ok) { document.getElementById('load-pred-main').innerHTML='<span>Prediction service error</span>'; return; }
+  const d = await res.json();
+
+  if (!d.actual_labels.length) {
+    document.getElementById('load-pred-main').innerHTML='<div>📭</div><span>Not enough data to forecast</span>';
+    return;
+  }
+
+  // KPIs
+  const setKpi = (id,v) => { const el=document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  const days = d.actual_labels.length;
+  const avg  = d.actual_data.reduce((s,v)=>s+v,0) / days;
+  const sum7 = d.predicted_data.reduce((s,v)=>s+v,0);
+  const peakIdx = d.predicted_data.indexOf(Math.max(...d.predicted_data));
+  const peakDay = d.predicted_labels[peakIdx] || '—';
+
+  setKpi('kpi-pred-days', days.toLocaleString('en-IN'));
+  setKpi('kpi-pred-avg',  fmtINR(avg));
+  setKpi('kpi-pred-7d',   fmtINR(sum7));
+  setKpi('kpi-pred-peak', peakDay);
+
+  // Chart
+  document.getElementById('load-pred-main').style.display='none';
+  document.getElementById('chart-pred-main').style.display='block';
+
+  new Chart(document.getElementById('chart-pred-main'), {
+    type: 'line',
+    data: {
+      labels: [...d.actual_labels, ...d.predicted_labels],
+      datasets: [
+        {
+          label: 'Actual Revenue',
+          data: [...d.actual_data, ...Array(d.predicted_labels.length).fill(null)],
+          borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.07)',
+          borderWidth: 2.5, pointRadius: 3, fill: true, tension: 0.4,
+        },
+        {
+          label: 'Predicted Revenue',
+          data: [...Array(d.actual_labels.length).fill(null), ...d.predicted_data],
+          borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.08)',
+          borderWidth: 2.5, borderDash: [6,3], pointRadius: 5,
+          pointStyle: 'rectRot', fill: true, tension: 0.4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position:'top', labels:{ font:{size:12}, padding:16 } },
+        tooltip: { callbacks:{ label: ctx => ` ${ctx.dataset.label}: ${fmtINR(ctx.raw||0)}` } }
+      },
+      scales: {
+        y: { grid:{color:'#f1f5f9'}, ticks:{ callback: v=>fmtINR(v), font:{size:11} } },
+        x: { grid:{display:false}, ticks:{ font:{size:10}, maxRotation:35, maxTicksLimit:20 } }
+      }
+    }
+  });
+
+  // Table
+  const tbody = document.getElementById('pred-tbody');
+  const prevVal = d.actual_data[d.actual_data.length-1] || 0;
+  tbody.innerHTML = d.predicted_labels.map((date, i) => {
+    const val  = d.predicted_data[i];
+    const prev = i===0 ? prevVal : d.predicted_data[i-1];
+    const trend = val >= prev ? '📈 Up' : '📉 Down';
+    return `<tr>
+      <td>Day ${i+1}</td>
+      <td>${date}</td>
+      <td><strong>${fmtINR(val)}</strong></td>
+      <td>${trend}</td>
+    </tr>`;
+  }).join('');
+}
+
+loadPredictions();
+</script>
+{% endblock %}

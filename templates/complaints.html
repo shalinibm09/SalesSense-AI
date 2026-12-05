@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% set active_page = 'complaints' %}
+{% block title %}Complaints – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Complaints{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Order Issues &amp; Returns</h2>
+  <p>Cancelled, returned and processing orders — January 2025 to November 2026 (23 months)</p>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px">
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header"><span class="kpi-label">Total Complaints</span><div class="kpi-icon">⚠️</div></div>
+    <div class="kpi-value loading" id="kpi-comp-total">—</div><div class="kpi-sub">All reported issues</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header"><span class="kpi-label">High Severity</span><div class="kpi-icon">🔴</div></div>
+    <div class="kpi-value loading" id="kpi-comp-high">—</div><div class="kpi-sub">Critical issues</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header"><span class="kpi-label">Resolved</span><div class="kpi-icon">✅</div></div>
+    <div class="kpi-value loading" id="kpi-comp-res">—</div><div class="kpi-sub">Closed complaints</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header"><span class="kpi-label">Open</span><div class="kpi-icon">🔓</div></div>
+    <div class="kpi-value loading" id="kpi-comp-open">—</div><div class="kpi-sub">Pending resolution</div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="charts-grid" style="margin-bottom:20px">
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Complaints by Type</div><div class="chart-subtitle">Issue category breakdown</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-ctype"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-ctype" style="display:none"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Complaints by Severity</div><div class="chart-subtitle">High / Medium / Low</div></div></div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-csev"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-csev" style="display:none"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <div class="table-toolbar">
+    <span class="toolbar-title">All Complaints</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="comp-search" placeholder="Search by type or status…" oninput="filterComplaints()">
+      </div>
+      <select class="filter-select" id="comp-sev-filter" onchange="filterComplaints()">
+        <option value="">All Severities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select class="filter-select" id="comp-res-filter" onchange="filterComplaints()">
+        <option value="">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Complaint ID</th><th>Order ID</th><th>Customer ID</th><th>Type</th><th>Severity</th><th>Date</th><th>Status</th></tr>
+      </thead>
+      <tbody id="comp-tbody">
+        <tr><td colspan="8" style="text-align:center;padding:30px"><div class="chart-loading"><div class="spinner"></div>Loading…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer"><span id="comp-count">Loading…</span></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+let allComplaints = [];
+
+async function loadComplaints() {
+  const res = await fetch('/api/complaints');
+  allComplaints = await res.json();
+
+  const total    = allComplaints.length;
+  const high     = allComplaints.filter(c => c.severity==='High').length;
+  const resolved = allComplaints.filter(c => c.resolution_status==='Resolved').length;
+  const open     = allComplaints.filter(c => c.resolution_status==='Open').length;
+
+  const setKpi = (id,v) => { const el=document.getElementById(id); if(el){el.textContent=v;el.classList.remove('loading');} };
+  setKpi('kpi-comp-total', total.toLocaleString('en-IN'));
+  setKpi('kpi-comp-high',  high.toLocaleString('en-IN'));
+  setKpi('kpi-comp-res',   resolved.toLocaleString('en-IN'));
+  setKpi('kpi-comp-open',  open.toLocaleString('en-IN'));
+
+  // Type chart
+  const typeMap = {};
+  allComplaints.forEach(c => { typeMap[c.complaint_type] = (typeMap[c.complaint_type]||0)+1; });
+  const typeLabels = Object.keys(typeMap);
+  const typeData   = Object.values(typeMap);
+  document.getElementById('load-ctype').style.display='none';
+  document.getElementById('chart-ctype').style.display='block';
+  new Chart(document.getElementById('chart-ctype'), {
+    type: 'pie',
+    data: { labels: typeLabels, datasets: [{ data: typeData,
+      backgroundColor: ['#3b82f6','#6366f1','#22c55e','#f59e0b','#ef4444','#06b6d4','#8b5cf6','#ec4899','#f97316'],
+      borderWidth: 2, borderColor: '#fff' }] },
+    options: { responsive:true, plugins:{ legend:{ position:'bottom', labels:{ font:{size:11}, padding:8, boxWidth:12 } } } }
+  });
+
+  // Severity chart
+  const sevMap = { High: 0, Medium: 0, Low: 0 };
+  allComplaints.forEach(c => { if(sevMap[c.severity]!==undefined) sevMap[c.severity]++; });
+  document.getElementById('load-csev').style.display='none';
+  document.getElementById('chart-csev').style.display='block';
+  new Chart(document.getElementById('chart-csev'), {
+    type: 'bar',
+    data: { labels: ['High','Medium','Low'],
+      datasets: [{ label:'Count', data: [sevMap.High,sevMap.Medium,sevMap.Low],
+        backgroundColor:['#ef4444','#f59e0b','#22c55e'], borderRadius:6 }] },
+    options: { responsive:true, plugins:{legend:{display:false}},
+      scales:{ y:{grid:{color:'#f1f5f9'},ticks:{font:{size:11}}}, x:{grid:{display:false}} } }
+  });
+
+  renderComplaints(allComplaints);
+}
+
+function filterComplaints() {
+  const q   = document.getElementById('comp-search').value.toLowerCase();
+  const sev = document.getElementById('comp-sev-filter').value;
+  const res = document.getElementById('comp-res-filter').value;
+  renderComplaints(allComplaints.filter(c =>
+    (!q   || c.complaint_type.toLowerCase().includes(q) || c.resolution_status.toLowerCase().includes(q)) &&
+    (!sev || c.severity === sev) &&
+    (!res || c.resolution_status === res)
+  ));
+}
+
+function renderComplaints(list) {
+  document.getElementById('comp-count').textContent = `Showing ${list.length} of ${allComplaints.length} complaints`;
+  const sevBadge = s => s==='High'?'badge-danger': s==='Medium'?'badge-warning':'badge-success';
+  const resBadge = s => s==='Resolved'?'badge-success': s==='Open'?'badge-danger':'badge-warning';
+  document.getElementById('comp-tbody').innerHTML = list.map((c,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>CMP-${c.complaint_id}</strong></td>
+      <td>#${c.order_id}</td>
+      <td>CID-${c.customer_id}</td>
+      <td>${c.complaint_type}</td>
+      <td><span class="badge ${sevBadge(c.severity)}">${c.severity}</span></td>
+      <td>${c.complaint_date}</td>
+      <td><span class="badge ${resBadge(c.resolution_status)}">${c.resolution_status}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="8" style="text-align:center;padding:30px;color:#94a3b8">No complaints found</td></tr>';
+}
+
+loadComplaints();
+</script>
+{% endblock %}

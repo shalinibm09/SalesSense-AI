@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – SalesSense AI{% endblock %}
+{% block topbar_title %}<span>Sales</span>Sense AI – Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Analytics Dashboard</h2>
+  <p>January 2025 – November 2026 &nbsp;|&nbsp; 5,000 orders &nbsp;|&nbsp; 23 months &nbsp;|&nbsp; SalesSense AI dataset</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card" style="--kpi-color:#3b82f6">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Customers</span>
+      <div class="kpi-icon">👥</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-customers">—</div>
+    <div class="kpi-sub">Unique buyers (Jan 2025–Nov 2026)</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#6366f1">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Orders</span>
+      <div class="kpi-icon">🛒</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-orders">—</div>
+    <div class="kpi-sub">All orders (Jan 2025–Nov 2026)</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#22c55e">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Revenue</span>
+      <div class="kpi-icon">💰</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-revenue">—</div>
+    <div class="kpi-sub">Recognized revenue (23 months)</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#06b6d4">
+    <div class="kpi-header">
+      <span class="kpi-label">Active Orders</span>
+      <div class="kpi-icon">✅</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-success-pay">—</div>
+    <div class="kpi-sub">Delivered + Shipped + Processing</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ef4444">
+    <div class="kpi-header">
+      <span class="kpi-label">Cancelled Orders</span>
+      <div class="kpi-icon">❌</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-failed-pay">—</div>
+    <div class="kpi-sub">Cancelled transactions</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f59e0b">
+    <div class="kpi-header">
+      <span class="kpi-label">Returned Orders</span>
+      <div class="kpi-icon">↩️</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-complaints">—</div>
+    <div class="kpi-sub">Returned orders (Jan 2025–Nov 2026)</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#8b5cf6">
+    <div class="kpi-header">
+      <span class="kpi-label">Total Products</span>
+      <div class="kpi-icon">📦</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-products">—</div>
+    <div class="kpi-sub">Unique product names</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#ec4899">
+    <div class="kpi-header">
+      <span class="kpi-label">Avg Order Value</span>
+      <div class="kpi-icon">📈</div>
+    </div>
+    <div class="kpi-value loading" id="kpi-aov">—</div>
+    <div class="kpi-sub">Per successful payment</div>
+  </div>
+</div>
+
+<!-- Row 1: Orders by Status + Payment Status -->
+<div class="charts-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Orders by Status</div>
+        <div class="chart-subtitle">Distribution of order statuses</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-orders-status"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-orders-status"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Payment Status Analysis</div>
+        <div class="chart-subtitle">Success vs failed transactions</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-payment-status"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-payment-status"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Complaints by Type</div>
+        <div class="chart-subtitle">Issue category breakdown</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-complaints-type"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-complaints-type"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: Monthly Sales (full width) -->
+<div class="charts-grid" style="grid-template-columns: 1fr;">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Monthly Sales Performance</div>
+        <div class="chart-subtitle">Revenue Trend — Jan 2025 to Nov 2026 (23 months)</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-monthly-sales"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-monthly-sales"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Top Products + Complaints by Severity -->
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Top 5 Best-Selling Products</div>
+        <div class="chart-subtitle">By revenue (excluding cancelled/returned)</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-top-products"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-top-products"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Complaints by Severity</div>
+        <div class="chart-subtitle">High / Medium / Low breakdown</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-complaints-severity"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-complaints-severity"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Row 4: Revenue by Region + Customer Purchase Analysis -->
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Revenue by Region (Top 10 Cities)</div>
+        <div class="chart-subtitle">Successful payment revenue per city</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-region"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-region"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Customer Purchase Analysis</div>
+        <div class="chart-subtitle">Orders by customer age group</div>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="chart-loading" id="load-cust-purchase"><div class="spinner"></div>Loading…</div>
+      <canvas id="chart-cust-purchase"></canvas>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
